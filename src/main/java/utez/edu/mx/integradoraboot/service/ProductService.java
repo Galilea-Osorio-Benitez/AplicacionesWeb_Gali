@@ -1,6 +1,5 @@
 package utez.edu.mx.integradoraboot.service;
 
-import lombok.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 import utez.edu.mx.integradoraboot.dto.ProductResponse;
@@ -9,6 +8,7 @@ import utez.edu.mx.integradoraboot.model.Category;
 import utez.edu.mx.integradoraboot.model.Product;
 import utez.edu.mx.integradoraboot.repository.CategoryRepository;
 import utez.edu.mx.integradoraboot.repository.ProductRepository;
+import org.springframework.beans.factory.annotation.Value;
 
 import java.util.List;
 import java.util.Map;
