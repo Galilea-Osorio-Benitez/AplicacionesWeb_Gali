@@ -24,6 +24,11 @@ public class ProductService {
     @Value("${AUX_URL:http://localhost:8081}")
     private String auxUrl;
 
+
+    public List<ProductResponse>getProductByCategoryId(Long categoryId){
+        return repo.findByCategoryId(categoryId).stream().map(this::toResponse).toList();
+    }
+
     public ProductService(ProductRepository repo,
                           CategoryRepository repoCategory,
                           RestTemplate restTemplate) {
