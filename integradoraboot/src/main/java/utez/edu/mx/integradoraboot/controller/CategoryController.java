@@ -7,8 +7,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import utez.edu.mx.integradoraboot.dto.CategoryRequest;
 import utez.edu.mx.integradoraboot.dto.CategoryResponse;
+import utez.edu.mx.integradoraboot.dto.ProductResponse;
 import utez.edu.mx.integradoraboot.model.Category;
 import utez.edu.mx.integradoraboot.service.CategoryService;
+import utez.edu.mx.integradoraboot.service.ProductService;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,9 +21,16 @@ import java.util.Optional;
 public class CategoryController {
 
     private CategoryService service;
+    private ProductService serviceProduct;
 
-    public CategoryController(CategoryService service){
+    public CategoryController(CategoryService service, ProductService serviceProduct){
         this.service = service;
+        this.serviceProduct = serviceProduct;
+    }
+
+    @GetMapping("/{id}/products")
+    public ResponseEntity<List<ProductResponse>> getProductByCategoryId(@PathVariable Long categoryId){
+        return ResponseEntity.ok(serviceProduct.getProductByCategoryId(categoryId));
     }
 
     @GetMapping

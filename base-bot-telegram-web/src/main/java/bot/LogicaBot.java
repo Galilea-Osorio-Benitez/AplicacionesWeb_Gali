@@ -24,8 +24,7 @@ public class LogicaBot {
         if (texto.equalsIgnoreCase("/start") || texto.equalsIgnoreCase("/help")) {
             return "Comandos disponibles:\n"
                     + "/productos - Consultar lista de productos\n"
-                    + "/porcategoria <id> - Listar los productos por categoria\n"
-                    + "Ejemplo: /porcategoria 1"
+                    + "/porcategoria <id> - Listar productos de una categoria (ej. /porcategoria 1)\n"
                     + "/crear nombre,precio,stock,categoryId - Crear producto\n"
                     + "Ejemplo: /crear Galletas,18.5,12,1";
         }
@@ -75,7 +74,11 @@ public class LogicaBot {
             }
             try {
                 int id = Integer.parseInt(partes[1]);
-                return api.get("/api/categories/" + id + "/products");
+                String json = api.get("/api/categories/" + id + "/products");
+                if (json == null || json.isBlank() || json.equals("[]")) {
+                    return "No hay productos registrados en la categoria " + id;
+                }
+                return json;
             } catch (NumberFormatException e) {
                 return "El ID de la categoria debe ser un numero entero (ejemplo: /porcategoria 1)";
             } catch (Exception e) {

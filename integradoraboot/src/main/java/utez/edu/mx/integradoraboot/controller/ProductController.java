@@ -23,11 +23,6 @@ public class ProductController {
         this.service = service;
     }
 
-    @GetMapping("/{id}/products")
-    public ResponseEntity<List<ProductResponse>> getProductByCategoryId(@PathVariable Long categoryId){
-        return ResponseEntity.ok(service.getProductByCategoryId(categoryId));
-    }
-
     @GetMapping()
     public ResponseEntity<List<ProductResponse>> findAll() {
         return ResponseEntity.ok(service.getAll());
