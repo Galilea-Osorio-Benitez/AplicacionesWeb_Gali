@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Optional;
 
 @RestController
-@RequestMapping("/categories")
+@RequestMapping("/api/categories")
 public class CategoryController {
 
     private CategoryService service;
@@ -29,8 +29,8 @@ public class CategoryController {
     }
 
     @GetMapping("/{id}/products")
-    public ResponseEntity<List<ProductResponse>> getProductByCategoryId(@PathVariable Long categoryId){
-        return ResponseEntity.ok(serviceProduct.getProductByCategoryId(categoryId));
+    public ResponseEntity<List<ProductResponse>> getProductByCategoryId(@PathVariable Long id){
+        return ResponseEntity.ok(serviceProduct.getProductByCategoryId(id));
     }
 
     @GetMapping
